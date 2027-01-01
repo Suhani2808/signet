@@ -1,68 +1,57 @@
-# ThugCheck
+# SentByUs
 
-Helps Indian brands deal with scammers who use their name.
+One link where customers can ask a brand: "Did you really send me this?"
 
-**Status:** working prototype, runs locally, no users yet.
+**Try it:** https://suhani2808.github.io/sentbyus/
 
-![ThugCheck screen](docs/screen.png)
+**Status:** working prototype, no customers yet. Northlane is an invented brand.
+
+![SentByUs](docs/screen.png)
 
 ## The problem
-Scammers copy a brand's name and message its customers about refunds, prizes or KYC. Small brands get scattered complaints and have no security team.
-
-Consumer scam checkers already exist, including one from Truecaller. This project is aimed at the **brand's support team** instead.
+Scam checkers ask "does this look like a scam?" and have to guess. A brand doesn't need to guess. It knows its own websites, UPI IDs, phone numbers and message wording.
 
 ## What it does
-- Scores a reported message in English or Hinglish, with evidence for each point
-- Spots lookalike web addresses without opening them
-- Flags messages that name a bank but do not link to a `.bank.in` address
-- Groups similar reports into one incident and drafts a reply for a person to review
+- A brand lists what is really its own and gets a check link for its Instagram bio and order messages
+- A customer pastes a message and gets **Yes**, **No** or **Ask the brand**, with reasons
+- Customer reports that share a website, number or UPI ID are joined into one incident, with a takedown request ready to send
 
-## How it works
-```mermaid
-flowchart LR
-  A[Customer report] --> B[Text model] --> E[Risk score]
-  A --> C[12 India scam rules] --> E
-  A --> D[Link and lookalike checks] --> E
-  E --> F[Evidence, steps, draft reply]
-  A --> G[Group similar reports] --> H[Incident list]
-```
+## How it decides
+- **Yes** needs an exact match to a listed message, and every contact in it must be the brand's
+- **No** means a contact is not the brand's, or the message uses a known trick in English or Hinglish
+- Everything else is **Ask the brand**. It never says a message is safe
 
-## Run it
-```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python app.py            # open http://localhost:5004
-python -m pytest         # tests
-python evals/run.py      # the results below
-```
+The brand's public details travel inside the link, so there is no server and the customer's message never leaves their phone.
 
-## Results
-50 hand-written messages, worded differently from the training templates.
+## Results on the sample brand
+| Messages | Result |
+|---|---|
+| Genuine | 100 of 100 confirmed |
+| Link changed | 25 of 25 flagged |
+| Phone number changed | 25 of 25 flagged |
+| Payment request added | 100 of 100 flagged |
+| Asks for a code | 100 of 100 flagged |
+| New wording, no contact in it | 0 of 20 flagged, 0 of 20 wrongly confirmed |
 
-| Method | Scams caught | False alarms |
-|---|---|---|
-| Text model only | 12 of 25 | 3 of 25 |
-| Rules and links only | 19 of 25 | 2 of 25 |
-| Combined | 19 of 25 | 2 of 25 |
-
-**What I learned:** a model trained on templates scores well on templates and poorly on new wording, and here it added nothing at the warning level. Rules do the work until there is real labelled data. The misses are mostly conversational scams, such as "I sent you money by mistake".
-
-## Decisions and trade-offs
-| Decision | Why | Cost |
-|---|---|---|
-| The text model cannot give a scam verdict alone | People need a reason they can read | Misses some new wording |
-| Never open a link | Safer for staff and servers | Cannot inspect the page |
-| Say "no warning signs", never "safe" | False comfort is dangerous | Less satisfying answer |
-| A person sends the reply | Mistakes affect real customers | Slower than automation |
+I generated these from the brand's own templates, so they test the logic. They don't predict results on real scams.
 
 ## Limits
-- Small test set written by the same author as the rules. Real accuracy is unknown
-- Training messages come from templates, not real reports
-- Kesar Home and Loom and Leaf are invented brands
-- If you have lost money in India, call **1930** or report at **cybercrime.gov.in**
+- A scammer can copy the check page, so customers must open it from the brand's own profile or website
+- The brand must keep its message list up to date
+- The link carries the brand's details, so it is long, and changing them means sharing a new link
+
+## Run it
+No install and no build step.
+```bash
+python3 -m http.server 8000     # open http://localhost:8000
+node --test test/*.test.js      # tests
+node test/eval.js               # the table above
+```
 
 ## Where it could go
-- Metric to prove first: time from first report to takedown request
-- Next: collect consented reports from 3 brands, retrain, add screenshot reading and Hindi script
+- First proof: 3 brands put the link in their bio and customers use it
+- Next: short hosted links, a WhatsApp number to forward messages to, a shared list of reported contacts
+
+`research/` holds an earlier Python scam classifier. It caught 19 of 25 handwritten test scams with 2 false alarms in 25, which is why this version checks facts instead of guessing.
 
 Built by Suhani Malhotra.
