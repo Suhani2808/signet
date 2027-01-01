@@ -6,6 +6,9 @@ export const SAFETY = [
   { id: 's-link', title: 'If you opened a strange link', text: 'Close the page and don’t type anything. If you entered a password, change it now. If you entered card or bank details, call your bank.', also: 'clicked tapped opened suspicious website' },
   { id: 's-app', title: 'Screen sharing and apps', text: 'Don’t install an app or share your screen because a caller asked. They can see your codes and control your phone.', also: 'anydesk teamviewer install download remote' },
 ];
+/** Money already sent is urgent, so this answer never depends on search. */
+export const PAID = /\b(scammed|cheated|duped|conned)\b|\b(sent|paid|gave|transferred|lost)\b(?!.*\brefund)[^?]*\b(money|rupees|them|him|her|scammer|fraud)\b|\bmoney\b.*\b(gone|stolen|deducted|debited)\b/i;
+export const paid = q => PAID.test(q) ? SAFETY[0] : null;
 export const HELP = 'Refunds\nRefunds go back to the way you paid, within 7 working days. We never ask for your details to send one.\n\nDelivery charges\nWe never ask for extra money to release a parcel. Cash on delivery is paid only to the courier at your door.\n\nPrizes\nWe don’t run lucky draws or spin-the-wheel games. Any message about a prize is fake.\n\nPhone calls\nWe call only about a delivery address. We never ask for a code on a call.\n\nReturns\nReturns are free for 10 days. Start one from your order page.';
 export const topics = t => String(t || '').split(/\n\s*\n/).map((d, i) => { const [a, ...b] = d.trim().split('\n'); return { id: 'h' + i, title: (b.length ? a : 'Help ' + (i + 1)).trim(), text: (b.length ? b.join(' ') : a).trim(), boost: 1.3 }; }).filter(d => d.text);
 export function docs(b) {

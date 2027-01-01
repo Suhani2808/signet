@@ -40,15 +40,17 @@ I generated these from the brand's own templates, so they test the logic. They d
 ## The bot and its proof
 Worried customers can ask things like "I already paid, what now?" It reads only the brand's details, the brand's own answers and basic scam safety, all carried inside the link. It finds the right passage (BM25 search, word families, spelling tolerance), answers in that passage's own words and names it. When nothing fits, it says "I don't know". Meaning search (MiniLM embeddings, 23 MB, runs in the visitor's browser) is an optional button.
 
-I wrote the test questions after the bot was finished and did not tune on them. With word search alone:
+I wrote the test questions after the bot was finished and did not tune on them.
 
-| Test | Result |
-|---|---|
-| Found the right answer | 5 of 11 |
-| Said "I don't know" to trick questions | 6 of 6 |
-| Answered from the wrong source | 2 |
+| Test | Word search | With meaning search |
+|---|---|---|
+| Found the right answer | 5 of 11 | 7 of 11 |
+| Said "I don't know" to trick questions | 6 of 6 | 6 of 6 |
+| Answered from the wrong source | 2 | 2 |
 
-It refuses well and misses questions worded very differently from the source. [Run the test yourself](https://suhani2808.github.io/portfolio/bot/lab/).
+Meaning search finds more with no extra wrong answers here. It stays optional because of the download. [Run the test yourself](https://suhani2808.github.io/portfolio/bot/lab/).
+
+One miss was unsafe: "I sent them money by mistake" got the wrong answer. Since this test I added a fixed rule, so money already sent always gets the 1930 steps first. It is not counted in the scores.
 
 ## Business in India
 - **Who pays:** small online brands whose names scammers use
