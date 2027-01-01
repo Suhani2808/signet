@@ -65,4 +65,4 @@ python evals/run.py      # the results below
 - Metric to prove first: time from first report to takedown request
 - Next: collect consented reports from 3 brands, retrain, add screenshot reading and Hindi script
 
-Built by Suhani Malhotra with AI coding assistance.
+Built by Suhani Malhotra.
