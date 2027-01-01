@@ -37,6 +37,24 @@ The brand's public details travel inside the link, so there is no server and the
 
 I generated these from the brand's own templates, so they test the logic. They don't predict results on real scams.
 
+## The bot and its proof
+Worried customers can ask things like "I already paid, what now?" It reads only the brand's details, the brand's own answers and basic scam safety, all carried inside the link. It finds the right passage (BM25 search, word families, spelling tolerance), answers in that passage's own words and names it. When nothing fits, it says "I don't know". Meaning search (MiniLM embeddings, 23 MB, runs in the visitor's browser) is an optional button.
+
+I wrote the test questions after the bot was finished and did not tune on them. With word search alone:
+
+| Test | Result |
+|---|---|
+| Found the right answer | 5 of 11 |
+| Said "I don't know" to trick questions | 6 of 6 |
+| Answered from the wrong source | 2 |
+
+It refuses well and misses questions worded very differently from the source. [Run the test yourself](https://suhani2808.github.io/portfolio/bot/lab/).
+
+## Business in India
+- **Who pays:** small online brands whose names scammers use
+- **Price I would test first:** ₹999 a month
+- **Market:** reported cybercrime cases rose 24% in 2025 to 28.15 lakh, while money lost fell slightly ([ThePrint, Home Ministry data](https://theprint.in/india/cybercrime-saw-24-spike-in-2025-indians-lost-rs-22495-crore-mainly-in-investment-scams/2859930))
+
 ## Product thinking
 | | |
 |---|---|

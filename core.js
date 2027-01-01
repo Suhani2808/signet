@@ -75,13 +75,13 @@ export function check(text, brand) {
 }
 
 /** The brand's public details travel inside the check link, so no server or account is needed. */
-export const pack = b => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([b.name, b.domains, b.upi, b.phones, b.messages, b.help])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const pack = b => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([b.name, b.domains, b.upi, b.phones, b.messages, b.help, b.faq || ''])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export function unpack(s) {
   try {
     const a = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
     const list = x => Array.isArray(x) && x.every(v => typeof v === 'string');
     if (typeof a[0] !== 'string' || !a[0] || ![a[1], a[2], a[3], a[4]].every(list)) return null;
-    return { name: a[0], domains: a[1], upi: a[2], phones: a[3], messages: a[4], help: typeof a[5] === 'string' ? a[5] : '' };
+    return { name: a[0], domains: a[1], upi: a[2], phones: a[3], messages: a[4], help: typeof a[5] === 'string' ? a[5] : '', faq: typeof a[6] === 'string' ? a[6].slice(0, 3000) : '' };
   } catch { return null; }
 }
 
