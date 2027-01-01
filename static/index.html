@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ThugCheck</title>
+<style>:root{--bg:#fff;--ink:#101418;--top:#0b4f9c;--topink:#fff;--act:#d7263d;--actink:#fff;--line:#d3dae2;--soft:#4d5a68}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f,system-ui,sans-serif)}
+header{background:var(--top);color:var(--topink);padding:28px max(16px,calc(50vw - 520px)) 32px}h1{margin:0;font-size:34px;line-height:1.1}header p{margin:8px 0 0;max-width:60ch}
+main{max-width:1072px;margin:auto;padding:24px 16px 60px;display:grid;gap:32px}h2{font-size:21px;margin:0 0 12px}
+label{display:block;font-weight:600;margin:0 0 6px}input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#111}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:var(--act);color:var(--actink);cursor:pointer}:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;margin-bottom:14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
+ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-top:1px solid var(--line)}small{color:var(--soft);display:block}.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--act)}
+</style></head><body><header><h1>ThugCheck</h1><p>For Indian brands whose customers get scammed in their name. Paste a customer report and get evidence, next steps and a reply.</p></header><main><form id="f"><label for="t">Message the customer received</label><textarea id="t" rows="4" maxlength="4000">Kesar Home: aapka refund Rs 1,499 approve ho gaya hai. UPI PIN dalkar turant receive karein http://kesar-home-refund.xyz/pay</textarea><p><button>Check message</button></p></form><section id="out" aria-live="polite"></section>
+<section><h2>Group many reports</h2><form id="g"><label for="ms">One report per line</label><textarea id="ms" rows="6">Kesar Home refund of Rs 499 is ready, claim at http://kesar-refund1.xyz/a
+Kesar Home refund of Rs 899 is ready, claim at http://kesar-refund2.xyz/a
+Kesar Home refund of Rs 1299 is ready, claim at http://kesar-refund7.xyz/b
+Loom and Leaf lucky draw! You won an iPhone, claim at http://loomandleaf-gift.top
+Your Kesar Home order is packed. Track it at https://kesarhome.example/track</textarea><p><button>Group reports</button></p></form><ul id="cs"></ul></section></main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const api=async(u,b)=>{const r=await fetch(u,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(j.error||'Something went wrong');return j};
+const guard=f=>async e=>{e&&e.preventDefault&&e.preventDefault();try{await f(e)}catch(x){$('out').innerHTML='<p role="alert">'+esc(x.message)+'</p>'}};
+$('f').onsubmit=guard(async()=>{const r=await api('/api/scan',{text:$('t').value});$('out').innerHTML=`<h2 style="font-size:30px">${r.verdict=='scam'?'This looks like a scam':r.verdict=='suspicious'?'This looks suspicious':'No warning signs found'}</h2><p>Risk score ${r.risk.toFixed(2)} out of 1</p><div class="two"><div><h2>Evidence</h2><ul>${r.evidence.map(e=>`<li>${esc(e.why)}</li>`).join('')||'<li>None</li>'}</ul></div><div><h2>What to do</h2><ul>${r.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div><h2 style="margin-top:20px">Draft reply</h2><p>${esc(r.reply_draft)}</p>`});
+$('g').onsubmit=guard(async()=>{const c=await api('/api/campaigns',{messages:$('ms').value.split('\n').filter(x=>x.trim())});$('cs').innerHTML=c.map(x=>`<li><strong>${x.reports} report${x.reports>1?'s':''}, ${esc(x.verdict)}</strong><br>${esc(x.example)}<small>${esc(x.domains.join(', ')||'no links')}</small></li>`).join('')});
+$('f').requestSubmit();$('g').requestSubmit();
+</script></body></html>
