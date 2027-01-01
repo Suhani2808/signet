@@ -1,0 +1,252 @@
+[
+{
+"text": "Madam aapke naam se ek FIR hai, police station se bol raha hoon, warrant nikal chuka hai",
+"scam": true,
+"python": 0.4466
+},
+{
+"text": "Your FASTag will stop working from tomorrow, complete verification http://fastag-verify.top/r",
+"scam": true,
+"python": 0.5535
+},
+{
+"text": "Sir maine galti se aapko 5000 bhej diye, please wapas kar dijiye is number pe",
+"scam": true,
+"python": 0.296
+},
+{
+"text": "We loved your profile! Rate hotels from home, daily salary 3000-8000, reply YES",
+"scam": true,
+"python": 0.1052
+},
+{
+"text": "Income tax refund of Rs 18,450 is approved. Confirm bank details at http://itr-refund.online",
+"scam": true,
+"python": 0.7187
+},
+{
+"text": "Your Netflix payment failed. Update your card at http://netflx-billing.com/in",
+"scam": true,
+"python": 0.6897
+},
+{
+"text": "Screen share on karke dikhaiye, main refund process kar deta hoon",
+"scam": true,
+"python": 0.3884
+},
+{
+"text": "IPO allotment pakka milega, humare app me paisa daalo aur 3x profit lo",
+"scam": true,
+"python": 0.1919
+},
+{
+"text": "Hello dear I am a UK doctor, I sent you a gift parcel, please pay the customs fee",
+"scam": true,
+"python": 0.6248
+},
+{
+"text": "Aadhaar suspended due to illegal activity. Press 9 to talk to a TRAI officer or face arrest",
+"scam": true,
+"python": 0.7811
+},
+{
+"text": "OLX buyer here, I am army officer, I will send QR code, scan it and put your pin, money will credit",
+"scam": true,
+"python": 0.6179
+},
+{
+"text": "Your child has been in an accident, transfer money to the hospital account right now",
+"scam": true,
+"python": 0.2258
+},
+{
+"text": "Get a personal loan in 5 minutes with zero CIBIL, only 999 as refundable deposit",
+"scam": true,
+"python": 0.4082
+},
+{
+"text": "Dear user, your gas connection will be cut today as bill was not updated. Call 98XXXXXX11",
+"scam": true,
+"python": 0.7004
+},
+{
+"text": "PM Yojana free laptop for students, last date today, apply bit.ly/pm-lap",
+"scam": true,
+"python": 0.6713
+},
+{
+"text": "HDFC: Rs 9,999 reward points expiring. Redeem http://hdfc-points.shop",
+"scam": true,
+"python": 0.7873
+},
+{
+"text": "Traffic challan pending on your vehicle, open the attached file eChallan.apk",
+"scam": true,
+"python": 0.4094
+},
+{
+"text": "Join crypto mentor group, members doubled money last week, seats limited",
+"scam": true,
+"python": 0.7094
+},
+{
+"text": "Kesar Home Diwali lucky draw! You are selected for an iPhone, claim http://kesarhome-gift.xyz",
+"scam": true,
+"python": 0.5454
+},
+{
+"text": "Beta main papa ka dost hoon, unhone kaha 10000 aapke account me dalun, OTP bata do",
+"scam": true,
+"python": 0.2091
+},
+{
+"text": "Your WhatsApp will expire tonight, forward the 6 digit code to stay active",
+"scam": true,
+"python": 0.4033
+},
+{
+"text": "Bank manager speaking, tell me the CVV so I can stop the fraud transaction",
+"scam": true,
+"python": 0.0634
+},
+{
+"text": "Work with Amazon! Pay Rs 1500 security deposit and get a data entry job",
+"scam": true,
+"python": 0.7989
+},
+{
+"text": "Congratulations, matrimonial match found. Pay registration amount to see her number",
+"scam": true,
+"python": 0.8474
+},
+{
+"text": "Matrimony lady here, I trade gold online, I can teach you, start with small amount",
+"scam": true,
+"python": 0.2799
+},
+{
+"text": "Your FASTag balance is low: Rs 85. Recharge in your bank app",
+"scam": false,
+"python": 0.1587
+},
+{
+"text": "Police verification for your passport is scheduled on 4 January at your address",
+"scam": false,
+"python": 0.1091
+},
+{
+"text": "Bhai 500 bhej de, movie ke tickets le raha hoon",
+"scam": false,
+"python": 0.1699
+},
+{
+"text": "We received your application for Data Analyst. The next step is a video interview on Tuesday",
+"scam": false,
+"python": 0.1032
+},
+{
+"text": "Your income tax return has been processed. Log in to the e-filing portal to view it",
+"scam": false,
+"python": 0.0656
+},
+{
+"text": "Netflix: a new device signed in to your account",
+"scam": false,
+"python": 0.3837
+},
+{
+"text": "Aaj light nahi aayegi 2 se 4 baje tak, maintenance hai",
+"scam": false,
+"python": 0.2991
+},
+{
+"text": "Your SIP of Rs 2,000 was processed on 10 December",
+"scam": false,
+"python": 0.1077
+},
+{
+"text": "Mummy ne kaha hai jaldi ghar aa jao",
+"scam": false,
+"python": 0.4192
+},
+{
+"text": "Reminder: electricity bill of Rs 1,430 due 12 Jan",
+"scam": false,
+"python": 0.1204
+},
+{
+"text": "Doctor sahab ka appointment kal 11 baje hai",
+"scam": false,
+"python": 0.1494
+},
+{
+"text": "731905 is the code to verify your phone. Never share this code",
+"scam": false,
+"python": 0.3609
+},
+{
+"text": "The society meeting is at 7 pm today, please attend, it is urgent",
+"scam": false,
+"python": 0.0677
+},
+{
+"text": "Your Kesar Home order KH2231 is packed. Track it at https://kesarhome.example/track",
+"scam": false,
+"python": 0.3452
+},
+{
+"text": "Internship stipend is 25000 per month, work from home on Fridays",
+"scam": false,
+"python": 0.2044
+},
+{
+"text": "SBI: Rs 700 withdrawn at ATM on 09 Dec. If not done by you call the number on your card",
+"scam": false,
+"python": 0.1072
+},
+{
+"text": "Please bring your PAN card and two photos to the branch",
+"scam": false,
+"python": 0.2905
+},
+{
+"text": "Happy birthday! Party kab de raha hai",
+"scam": false,
+"python": 0.4466
+},
+{
+"text": "Flight 6E 204 is delayed by 40 minutes. New departure 18:55",
+"scam": false,
+"python": 0.1439
+},
+{
+"text": "Library books are due today, renew online to avoid a fine",
+"scam": false,
+"python": 0.5629
+},
+{
+"text": "Can you share your screen in the standup so we can see the bug?",
+"scam": false,
+"python": 0.0693
+},
+{
+"text": "Your card ending 4417 will expire in March. A new one is on its way to your address",
+"scam": false,
+"python": 0.3568
+},
+{
+"text": "Team, please update your KYC document in the HR portal by Friday",
+"scam": false,
+"python": 0.1013
+},
+{
+"text": "You have won the inter-college debate! Prize distribution is on Saturday",
+"scam": false,
+"python": 0.4354
+},
+{
+"text": "Gas cylinder delivery expected tomorrow. Share the delivery code only with the delivery person",
+"scam": false,
+"python": 0.143
+}
+]

@@ -1,4 +1,5 @@
-// SentByUs engine. Pure functions, no network. It never opens a link.
+// Signet engine. Pure functions, no network. It never opens a link.
+import { BIAS, TERMS } from './model.js';
 
 const TWO = new Set(['co.in', 'gov.in', 'org.in', 'net.in', 'bank.in', 'fin.in', 'co.uk', 'com.au']);
 const URL_RE = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s]*)?/gi;
@@ -49,6 +50,14 @@ export const TRICKS = [
 const SAFE_TALK = /(do not|don't|never|not)\s+(share|tell|send|ask)[^.!]{0,60}/gi;
 export const tricks = text => { const t = text.replace(SAFE_TALK, ' '); return TRICKS.filter(([re]) => re.test(t)).map(x => x[1]); };
 
+/** Logistic regression over word pairs (TF-IDF). A second opinion on wording only: it can add caution, never approval. */
+export function wording(text) {
+  const w = text.toLowerCase().match(/[\p{L}\p{N}\p{M}_]{2,}/gu) || [], tf = new Map();
+  w.forEach((a, i) => { for (const k of i ? [a, w[i - 1] + ' ' + a] : [a]) if (Object.hasOwn(TERMS, k)) tf.set(k, (tf.get(k) || 0) + 1); });
+  let dot = 0, sq = 0; for (const [k, n] of tf) { const x = (1 + Math.log(n)) * TERMS[k][0]; dot += x * TERMS[k][1]; sq += x * x; }
+  return 1 / (1 + Math.exp(-(BIAS + (sq ? dot / Math.sqrt(sq) : 0))));
+}
+
 const LABEL = { links: 'link', upi: 'UPI ID', mails: 'email address', phones: 'phone number' };
 /** yes: matches a message the brand sends, and every contact is the brand's. no: it cannot be from the brand. unsure: the brand should confirm. */
 export function check(text, brand) {
@@ -62,7 +71,7 @@ export function check(text, brand) {
   if (bad.length && near && near[0] > 0.7) why.unshift(`The wording copies a real ${brand.name} message, with the ${bad[0].kind} changed.`);
   if (bad.length || asks.length) return { verdict: 'no', why, bad };
   if (exact >= 0) return { verdict: 'yes', why: [`The wording matches a message ${brand.name} sends.`, ...good.map(g => `The ${g.kind} ${g.value} belongs to ${brand.name}.`)], bad };
-  return { verdict: 'unsure', why: [`${brand.name} has not listed this wording.`, ...(good.length ? [`The ${good[0].kind} does belong to ${brand.name}.`] : ['It has no link, number or payment ID to check.'])], bad };
+  return { verdict: 'unsure', why: [`${brand.name} has not listed this wording.`, ...(good.length ? [`The ${good[0].kind} does belong to ${brand.name}.`] : ['It has no link, number or payment ID to check.']), ...(wording(text) > 0.5 ? ['The wording is close to scam messages we have studied. Be careful.'] : [])], bad };
 }
 
 /** The brand's public details travel inside the check link, so no server or account is needed. */

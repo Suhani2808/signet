@@ -1,12 +1,12 @@
-# SentByUs
+# Signet
 
 One link where customers can ask a brand: "Did you really send me this?"
 
-**Try it:** https://suhani2808.github.io/sentbyus/
+**Try it:** https://suhani2808.github.io/signet/
 
 **Status:** working prototype, no customers yet. Northlane is an invented brand.
 
-![SentByUs](docs/screen.png)
+![Signet](docs/screen.png)
 
 ## The problem
 Scam checkers ask "does this look like a scam?" and have to guess. A brand doesn't need to guess. It knows its own websites, UPI IDs, phone numbers and message wording.
@@ -21,6 +21,8 @@ Scam checkers ask "does this look like a scam?" and have to guess. A brand doesn
 - **No** means a contact is not the brand's, or the message uses a known trick in English or Hinglish
 - Everything else is **Ask the brand**. It never says a message is safe
 
+A small text model (TF-IDF and logistic regression, trained in Python and exported to JavaScript) adds a caution when the wording is close to known scams. It can't approve anything, because alone it caught only 13 of 25 handwritten scams, with 1 false alarm in 25.
+
 The brand's public details travel inside the link, so there is no server and the customer's message never leaves their phone.
 
 ## Results on the sample brand
@@ -34,6 +36,14 @@ The brand's public details travel inside the link, so there is no server and the
 | New wording, no contact in it | 0 of 20 flagged, 0 of 20 wrongly confirmed |
 
 I generated these from the brand's own templates, so they test the logic. They don't predict results on real scams.
+
+## Product thinking
+| | |
+|---|---|
+| User | A customer with a worrying message, and the brand's support team |
+| Decision | Answer "ask the brand" when unsure. A false yes costs someone money |
+| Left out | A general scam checker. Those already exist |
+| Success | Share of customers who check before they pay |
 
 ## Limits
 - A scammer can copy the check page, so customers must open it from the brand's own profile or website

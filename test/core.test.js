@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { check, contacts, root, pack, unpack, incidents, takedown, official, SAMPLE as B } from '../core.js';
+import { readFileSync } from 'node:fs';
+import { check, contacts, root, pack, unpack, incidents, takedown, official, wording, SAMPLE as B } from '../core.js';
 const v = t => check(t, B).verdict;
 
 test('a genuine message is confirmed', () => {
@@ -33,3 +34,6 @@ test('reports with a shared site become one incident', () => {
   assert.equal(i.length, 1); assert.equal(i[0].count, 2); assert.match(takedown(i[0], B, '1 Jan 2027'), /northlane-pay\.top/);
 });
 test('Indian domains keep three parts', () => assert.equal(root('a.b.shop.co.in'), 'shop.co.in'));
+const hand = JSON.parse(readFileSync(new URL('./messages.json', import.meta.url)));
+test('the exported model matches scikit-learn on all 50 messages', () => { for (const m of hand) assert.ok(Math.abs(wording(m.text) - m.python) < 0.01, m.text); });
+test('the model can warn but never approve', () => { for (const m of hand) assert.notEqual(check(m.text, B).verdict, 'yes'); });
